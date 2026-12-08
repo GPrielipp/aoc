@@ -1,15 +1,15 @@
 #include <iostream>
 #include <fstream>
 #include <format>
-
 class Input {
 private:
     // problem specific data
+
 public:
     Input(char* filepath) 
     {
         std::ifstream ifile(filepath);
-
+        
         std::string line;
         while(!ifile.eof())
         {
@@ -26,10 +26,16 @@ public:
     }
 
     // add methods as needed
-};
+    int p1() 
+    {
+       return 1;
+    }
 
-int part1(const Input& input);
-int part2(const Input& input);
+    int p2()
+    {
+        return 2;
+    }
+};
 
 int main(int argc, char* argv[])
 {
@@ -40,22 +46,8 @@ int main(int argc, char* argv[])
 
     Input input(argv[1]);
     
-    std::cout << "part 1: " << part1(input) << std::endl;
-    std::cout << "part 2: " << part2(input) << std::endl;
+    std::cout << "part 1: " << input.p1() << std::endl;
+    std::cout << "part 2: " << input.p2() << std::endl;
 
     return 0;
-}
-
-int part1(const Input& input) {
-
-
-
-    return 1;
-}
-
-int part2(const Input& input) {
-
-
-
-    return 2;
 }
