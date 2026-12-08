@@ -21,5 +21,5 @@ fi
 YEAR=$(pwd | awk -F'/' '{print $NF}')
 
 curl -b "session=$SESSION" -o "day$PADDED_DAY/input" "https://adventofcode.com/$YEAR/day/$DAY/input"
-#cp Makefile "day$PADDED_DAY/"
-#cp sol.c "day$PADDED_DAY/"
+cp Makefile "day$PADDED_DAY/"
+cp sol.cpp "day$PADDED_DAY/"
