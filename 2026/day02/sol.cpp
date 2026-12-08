@@ -1,39 +1,93 @@
 #include <iostream>
 #include <fstream>
 #include <format>
+#include <unordered_map>
+
 class Input {
 private:
     // problem specific data
+    std::ifstream ifile;
+    int counts[6];
+    int progLen;
+
+    int distance(int id, int seq) 
+    {
+        return id == seq ? 6 : (id + 6 - seq) % 6; // see part1 for explanations
+    }
 
 public:
     Input(char* filepath) 
+    : counts{}, progLen(0)
     {
-        std::ifstream ifile(filepath);
-        
-        std::string line;
-        while(!ifile.eof())
-        {
-            // read data
-            ifile >> line;
-        }
-
-        ifile.close();
+        ifile.open(filepath);
     }
 
     ~Input() 
     {
         // clean up problem specific data
+        ifile.close();
     }
 
     // add methods as needed
     int p1() 
     {
-       return 1;
+        // roygbv (repeating infinitely);
+        // start at r
+        int traveled = 0;
+        char instruction;
+        int seq = 0; // 'r' ; mod 6 world; ie, where in the seq are we currently at
+
+        std::unordered_map<char, int> distances = {
+            {'r', 0},
+            {'o', 1},
+            {'y', 2},
+            {'g', 3},
+            {'b', 4},
+            {'v', 5},
+        };
+
+        while(ifile >> instruction && instruction != '\n') 
+        {
+            int id = distances.at(instruction);
+            // for part 2
+            counts[id]++;
+
+            traveled += distance(id, seq);
+            seq = id;
+
+            progLen++;
+        }
+
+       return traveled;
     }
 
     int p2()
     {
-        return 2;
+        int traveled = 0;
+        int seq = 0; // r
+        int nextSeq = 0;
+
+        std::string roygbv = "roygbv";
+
+        for(int i = 0; i < 6; i++)
+        {
+            // find next non-zero'd seq with max value
+            int maxDist = 0;
+            for(int newSeq = 0; newSeq < 6; newSeq++)
+            {
+                if(newSeq != seq && counts[newSeq] != 0 && distance(newSeq, seq) > maxDist) 
+                {
+                    maxDist = distance(newSeq, seq);
+                    nextSeq = newSeq;
+                }
+            } 
+
+            traveled += distance(nextSeq, seq) + 6  * (counts[seq]-1);
+            counts[seq] = 0;
+            seq = nextSeq;
+        }
+
+        return traveled;
     }
 };
 
